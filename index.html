@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GenOne — You Belong Here</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── COLOR PALETTE ──
+       #0D1E4C  deep navy       → primary dark bg
+       #000000  darkest navy    → deepest bg
+       #26415E  steel navy      → card bg / sections
+       #83A6CE  sky blue        → accent / highlights
+       #C48CB3  mauve pink      → primary accent color
+       #E5C9D7  blush pink      → soft accent / muted text
+    ── */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000000;
+      color: #f0f0f0;
+    }
+
+    /* ── SPLASH SCREEN ── */
+    #splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: splashFade 0.6s ease forwards 2.2s;
+    }
+    @keyframes splashFade {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.05); pointer-events: none; visibility: hidden; }
+    }
+    .splash-logo {
+      animation: splashPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      opacity: 0;
+    }
+    @keyframes splashPop {
+      0%   { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .splash-tagline {
+      margin-top: 20px;
+      color: #E5C9D7;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: splashText 0.6s ease forwards 0.5s;
+    }
+    @keyframes splashText {
+      0%   { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 0.7; transform: translateY(0); }
+    }
+    .splash-bar {
+      margin-top: 40px;
+      width: 160px; height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px; overflow: hidden;
+      opacity: 0;
+      animation: splashText 0.4s ease forwards 0.8s;
+    }
+    .splash-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #C48CB3, #83A6CE);
+      border-radius: 99px;
+      animation: splashLoad 1.5s ease forwards 0.9s;
+    }
+    @keyframes splashLoad {
+      0%   { width: 0%; }
+      100% { width: 100%; }
+    }
+    body.splash-active { overflow: hidden; }
+
+    /* ── NAVBAR ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(13, 30, 76, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(131,166,206,0.15);
+    }
+    .logo svg { display: block; }
+    .nav-links a {
+      color: #E5C9D7;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #C48CB3; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(ellipse at top, #0D1E4C 0%, #000000 70%);
+    }
+    .hero-badge {
+      background: rgba(196,140,179,0.15);
+      border: 1px solid rgba(196,140,179,0.4);
+      color: #C48CB3;
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #83A6CE 50%, #C48CB3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #E5C9D7;
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+      opacity: 0.85;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: #C48CB3;
+      color: #000000;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #b57aa0; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: #83A6CE;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1.5px solid #83A6CE;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(131,166,206,0.1); transform: translateY(-2px); }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 40px 20px;
+      background: rgba(13,30,76,0.6);
+      border-top: 1px solid rgba(131,166,206,0.12);
+      border-bottom: 1px solid rgba(131,166,206,0.12);
+      flex-wrap: wrap;
+    }
+    .stat h3 { font-size: 2rem; font-weight: 800; color: #83A6CE; }
+    .stat p { font-size: 0.85rem; color: #E5C9D7; margin-top: 4px; opacity: 0.7; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 90px 60px; }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #C48CB3;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .section-sub {
+      color: #E5C9D7;
+      font-size: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 50px;
+      opacity: 0.75;
+    }
+
+    /* ── GUIDES ── */
+    #guides { background: #000000; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: rgba(38,65,94,0.5);
+      border: 1px solid rgba(131,166,206,0.15);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(196,140,179,0.5); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 18px; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+    .card p { font-size: 0.9rem; color: #E5C9D7; line-height: 1.65; opacity: 0.8; }
+    .card-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: #83A6CE;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .card-link:hover { color: #C48CB3; text-decoration: underline; }
+
+    /* ── MENTOR FORM ── */
+    #mentor { background: radial-gradient(ellipse at bottom, #0D1E4C 0%, #000000 70%); }
+    .mentor-inner { max-width: 620px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #E5C9D7;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(38,65,94,0.5);
+      border: 1px solid rgba(131,166,206,0.2);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #f0f0f0;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: #C48CB3; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: #0D1E4C; }
+    .btn-submit {
+      background: #C48CB3;
+      color: #000000;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-submit:hover { background: #b57aa0; transform: translateY(-2px); }
+
+    /* ── SUCCESS STORIES ── */
+    #stories { background: #0D1E4C; }
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .story-card {
+      background: rgba(38,65,94,0.4);
+      border: 1px solid rgba(131,166,206,0.12);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .story-quote {
+      font-size: 0.95rem;
+      color: #E5C9D7;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 24px;
+      padding-left: 16px;
+      border-left: 3px solid #C48CB3;
+      opacity: 0.9;
+    }
+    .story-author { display: flex; align-items: center; gap: 14px; }
+    .story-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #26415E, #83A6CE);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: #fff;
+    }
+    .story-name { font-weight: 700; font-size: 0.95rem; color: #fff; }
+    .story-meta { font-size: 0.8rem; color: #83A6CE; margin-top: 2px; }
+
+    /* ── RESOURCES ── */
+    #resources { background: #000000; }
+    .resources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .resource-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(38,65,94,0.4);
+      border: 1px solid rgba(131,166,206,0.12);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: #f0f0f0;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .resource-item:hover { border-color: rgba(196,140,179,0.5); transform: translateY(-3px); }
+    .resource-icon { font-size: 1.6rem; }
+    .resource-title { font-weight: 700; font-size: 0.95rem; color: #fff; }
+    .resource-desc { font-size: 0.8rem; color: #83A6CE; margin-top: 3px; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #E5C9D7;
+      font-size: 0.85rem;
+      opacity: 0.5;
+      border-top: 1px solid rgba(131,166,206,0.1);
+    }
+    footer span { color: #C48CB3; opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .stats { gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <div class="splash-logo">
+      <svg width="220" height="55" viewBox="0 0 280 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M58 28C54 21 46 18 38 18C23 18 12 29 12 42C12 55 23 66 38 66C51 66 62 56 62 42V38H38"
+              stroke="#C48CB3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="102" cy="42" r="24" stroke="#83A6CE" stroke-width="9"/>
+        <path d="M98 32L102 29V55" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="145" y="52" font-family="'Inter', sans-serif" font-size="28" font-weight="800" fill="#f0f0f0" letter-spacing="0.5">genone</text>
+      </svg>
+    </div>
+    <div class="splash-tagline">Nobody Showed You the Map. We Will.</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">
+      <svg width="180" height="45" viewBox="0 0 280 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;">
+        <path d="M58 28C54 21 46 18 38 18C23 18 12 29 12 42C12 55 23 66 38 66C51 66 62 56 62 42V38H38"
+              stroke="#C48CB3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="102" cy="42" r="24" stroke="#83A6CE" stroke-width="9" />
+        <path d="M98 32L102 29V55" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="145" y="52" font-family="'Inter', sans-serif" font-size="28" font-weight="800" fill="#f0f0f0" style="letter-spacing: 0.5px;">genone</text>
+      </svg>
+    </div>
+    <div class="nav-links">
+      <a href="#guides">Guides</a>
+      <a href="#mentor">Ask a Mentor</a>
+      <a href="#stories">Stories</a>
+      <a href="#resources">Resources</a>
+      <a href="about.html">About Us</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Unlock Your Future with Right Guidance</div>
+    <h1>Nobody Showed You the Map. We Will.</h1>
+    <p>GenOne empowers student with : scholarships, career guidance, resume help, and real mentors - so you can move forward with confidence. Always FREE</p>
+    <div class="hero-btns">
+      <a href="#guides" class="btn-primary">Start Here →</a>
+      <a href="#mentor" class="btn-secondary">Ask a Mentor</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><h3>1 in 3</h3><p>College students are first-gen</p></div>
+    <div class="stat"><h3>54%</h3><p>Drop out due to lack of guidance</p></div>
+    <div class="stat"><h3>₹0</h3><p>Cost to use GenOne — always free</p></div>
+    <div class="stat"><h3>100+</h3><p>Scholarships & resources listed</p></div>
+  </div>
+  <!-- GUIDES -->
+  <section id="guides">
+    <div class="section-label">Your Roadmap</div>
+    <h2 class="section-title">Everything Nobody Told You</h2>
+    <p class="section-sub">Step-by-step guides written in plain language — no jargon, no assumptions that you already know things.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Scholarships</h3>
+        <p>Find free money for college. We list government schemes, NGO grants, and private scholarships — sorted by eligibility.</p>
+        <a href="scholarships.html" class="card-link">Explore Scholarships →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Internships</h3>
+        <p>How to find, apply, and land your first internship — even with zero experience and no connections.</p>
+        <a href="internships.html" class="card-link">Find Internships →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h3>Build Your Resume</h3>
+        <p>A simple guide to writing a resume from scratch — with free templates and what to write when you have nothing.</p>
+        <a href="resume.html" class="card-link">Start My Resume →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧭</div>
+        <h3>Career Paths</h3>
+        <p>Confused about what to do after college? Explore real career paths in tech, business, government, and more.</p>
+        <a href="careers.html" class="card-link">Explore Careers →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎤</div>
+        <h3>Interview Prep</h3>
+        <p>Common interview questions, how to dress, what to say, and how to follow up — all in one place.</p>
+        <a href="interview.html" class="card-link">Prepare Now →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Free Online Courses</h3>
+        <p>The best free courses on Coursera, NPTEL, and YouTube to build skills that employers actually want.</p>
+        <a href="courses.html" class="card-link">Start Learning →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENTOR FORM -->
+  <section id="mentor">
+    <div class="mentor-inner">
+      <div class="section-label">Real Help</div>
+      <h2 class="section-title">Ask a Mentor</h2>
+      <p class="section-sub">Have a question nobody in your family can answer? Submit it here. A volunteer mentor — a college senior or working professional — will reply within 48 hours.</p>
+      <form action="https://formspree.io/f/maqldeqg" method="POST">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="e.g. Priya Sharma" required />
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>What do you need help with?</label>
+          <select name="topic">
+            <option>Scholarships</option>
+            <option>Internships</option>
+            <option>Resume Writing</option>
+            <option>Career Choice</option>
+            <option>Interview Prep</option>
+            <option>Something Else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Question</label>
+          <textarea name="question" placeholder="Describe your situation and what you need help with..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send My Question 🚀</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SUCCESS STORIES -->
+  <section id="stories">
+    <div class="section-label">Proof It Works</div>
+    <h2 class="section-title">They Were First-Gen Too</h2>
+    <p class="section-sub">Real students. Real struggles. Real breakthroughs.</p>
+    <div class="stories-grid">
+      <div class="story-card">
+        <p class="story-quote">My father is a farmer. I had no idea what an internship even was until I found GenOne. Now I have an offer from a tech company in Bengaluru.</p>
+        <div class="story-author">
+          <div class="story-avatar">R</div>
+          <div>
+            <div class="story-name">Rahul Verma</div>
+            <div class="story-meta">CS Student, Tier-3 College, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-card">
+        <p class="story-quote">I didn't know there were scholarships I qualified for. GenOne helped me find three. I'm now studying without any financial stress for the first time.</p>
+        <div class="story-author">
+          <div class="story-avatar">A</div>
+          <div>
+            <div class="story-name">Ananya Das</div>
+            <div class="story-meta">Commerce Student, West Bengal</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-card">
+        <p class="story-quote">Nobody in my family understood why I wanted to study engineering. A mentor here helped me explain it to them — and helped me pick the right specialization.</p>
+        <div class="story-author">
+          <div class="story-avatar">M</div>
+          <div>
+            <div class="story-name">Mohammed Irfan</div>
+            <div class="story-meta">Engineering Student, Telangana</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="section-label">Quick Links</div>
+    <h2 class="section-title">Trusted Resources</h2>
+    <p class="section-sub">Handpicked, verified links to the best free tools and platforms for first-gen students in India.</p>
+    <div class="resources-list">
+      <a href="https://scholarships.gov.in" target="_blank" class="resource-item">
+        <div class="resource-icon">🏛️</div>
+        <div><div class="resource-title">NSP — National Scholarship Portal</div><div class="resource-desc">Government scholarships for all categories</div></div>
+      </a>
+      <a href="https://www.linkedin.com/jobs" target="_blank" class="resource-item">
+        <div class="resource-icon">💼</div>
+        <div><div class="resource-title">LinkedIn Jobs</div><div class="resource-desc">Find internships and entry-level jobs</div></div>
+      </a>
+      <a href="https://nptel.ac.in" target="_blank" class="resource-item">
+        <div class="resource-icon">📚</div>
+        <div><div class="resource-title">NPTEL Free Courses</div><div class="resource-desc">IIT & IISc certified free online courses</div></div>
+      </a>
+      <a href="https://www.coursera.org/courses?query=free" target="_blank" class="resource-item">
+        <div class="resource-icon">🌐</div>
+        <div><div class="resource-title">Coursera Free Courses</div><div class="resource-desc">World-class courses, free to audit</div></div>
+      </a>
+      <a href="https://resumeworded.com" target="_blank" class="resource-item">
+        <div class="resource-icon">📄</div>
+        <div><div class="resource-title">Resume Worded</div><div class="resource-desc">Free AI resume checker and builder</div></div>
+      </a>
+      <a href="https://internshala.com" target="_blank" class="resource-item">
+        <div class="resource-icon">🎯</div>
+        <div><div class="resource-title">Internshala</div><div class="resource-desc">India's #1 platform for student internships</div></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built with ❤️ by a GenOne, for first-gen students of India. &nbsp;|&nbsp; <span>GenOne</span> — Because you deserve a map.</p>
+  </footer>
+  <script>
+    // Splash screen logic
+    document.body.classList.add('splash-active');
+    setTimeout(() => {
+      document.body.classList.remove('splash-active');
+      document.getElementById('splash').style.display = 'none';
+    }, 2800);
+  </script>
+
+</body>
+</html>

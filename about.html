@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — GenOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #000000;
+      --navy:        #0d1b3e;
+      --navy-card:   #162040;
+      --navy-light:  #1e2d55;
+      --blue-accent: #7eb8d4;
+      --blue-soft:   #a8cfe0;
+      --pink:        #c4788a;
+      --pink-soft:   #d4899a;
+      --text-white:  #ffffff;
+      --text-grey:   #c8d8e8;
+      --text-muted:  #8899bb;
+      --border:      #1e2d55;
+      --radius:      14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--navy);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--blue-accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem;
+      color: white;
+    }
+    .nav-brand span {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text-white);
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text-white); }
+
+    /* HERO */
+    .hero {
+      background: var(--black);
+      padding: 80px 5% 0;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--pink);
+      color: var(--pink-soft);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-white);
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero h1 .blue { color: var(--blue-accent); }
+    .hero-sub {
+      max-width: 500px;
+      margin: 16px auto 0;
+      color: var(--text-grey);
+      font-size: 0.97rem;
+      animation: fadeUp 0.6s ease 0.2s both;
+      padding-bottom: 60px;
+    }
+
+    /* STATS BAND */
+    .stats-band {
+      background: var(--navy);
+      padding: 48px 5%;
+    }
+    .stats-grid {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 40px;
+    }
+    .stat-item .num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-accent);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .stat-item .label {
+      color: var(--text-grey);
+      font-size: 0.85rem;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 60px 5%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 10px;
+    }
+    .section h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .section p {
+      color: var(--text-grey);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    /* CREATOR CARD */
+    .creator-wrap {
+      padding: 0 5% 48px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .creator-card {
+      background: var(--navy-card);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      border-left: 3px solid var(--pink);
+    }
+    .avatar {
+      width: 68px; height: 68px; min-width: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--blue-accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 800;
+      color: white;
+    }
+    .creator-info h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .creator-role {
+      color: var(--blue-accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .creator-info p {
+      color: var(--text-grey);
+      font-size: 0.91rem;
+      margin-bottom: 10px;
+    }
+    .badges {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      margin-top: 12px;
+    }
+    .badge {
+      background: rgba(126, 184, 212, 0.1);
+      border: 1px solid rgba(126, 184, 212, 0.3);
+      color: var(--blue-soft);
+      border-radius: 50px;
+      padding: 3px 13px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .badge.pink {
+      background: rgba(196, 120, 138, 0.1);
+      border-color: rgba(196, 120, 138, 0.3);
+      color: var(--pink-soft);
+    }
+
+    /* MISSION CARDS */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .mission-card {
+      background: var(--navy-card);
+      border-radius: var(--radius);
+      padding: 22px;
+      border-left: 3px solid var(--blue-accent);
+      transition: transform 0.2s;
+    }
+    .mission-card:nth-child(even) { border-left-color: var(--pink); }
+    .mission-card:hover { transform: translateY(-3px); }
+    .mission-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .mission-card h4 {
+      font-size: 0.93rem; font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .mission-card p {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      margin-top: 26px;
+      padding-left: 22px;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 4px; top: 10px; bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--pink), var(--blue-accent), transparent);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 26px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -20px; top: 5px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .tl-item:nth-child(even)::before { background: var(--blue-accent); }
+    .tl-day {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 2px;
+    }
+    .tl-item h4 {
+      font-size: 0.93rem; font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .tl-item p {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      margin: 0;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--navy);
+      padding: 68px 5%;
+      text-align: center;
+    }
+    .cta h2 {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .cta p {
+      color: var(--text-grey);
+      margin-bottom: 28px;
+      max-width: 420px;
+      margin-left: auto; margin-right: auto;
+      font-size: 0.95rem;
+    }
+    .btn-pink {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      margin: 5px;
+    }
+    .btn-pink:hover {
+      background: var(--pink-soft);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--text-white);
+      color: var(--text-white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      margin: 5px;
+    }
+    .btn-outline:hover {
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 22px 5%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--blue-accent); text-decoration: none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 580px) {
+      .creator-card { flex-direction: column; gap: 16px; padding: 22px 18px; }
+      .nav-links { display: none; }
+      .stats-grid { gap: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="https://genone.netlify.app" class="nav-brand">
+      <div class="nav-logo-icon">G1</div>
+      <span>genone</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="https://genone.netlify.app/#guides">Guides</a></li>
+      <li><a href="https://genone.netlify.app/#mentor">Ask a Mentor</a></li>
+      <li><a href="https://genone.netlify.app/#stories">Stories</a></li>
+      <li><a href="#" class="active">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">My Story</div>
+    <h1>Built by a <span class="blue">First-Gen Student,</span><br/>For First-Gen Students.</h1>
+    <p class="hero-sub">GenOne started as a 7-day college project — and became something much more meaningful.</p>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="num">7</div>
+        <div class="label">Days to build</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">1</div>
+        <div class="label">Solo developer</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">100+</div>
+        <div class="label">Resources listed</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">₹0</div>
+        <div class="label">Cost to students</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- CREATOR -->
+  <section class="section" style="padding-bottom: 16px;">
+    <div class="section-label">Meet the Creator</div>
+    <h2>The Person Behind GenOne</h2>
+  </section>
+  <div class="creator-wrap">
+    <div class="creator-card">
+      <div class="avatar">AK</div>
+      <div class="creator-info">
+        <h3>Anjali Thakur</h3>
+        <div class="creator-role">2nd Year IT Student &nbsp;·&nbsp; Creator & Developer of GenOne</div>
+        <p>Hi! I'm Anjali, a second-year Information Technology student passionate about building things that actually help people. GenOne is my solo project — designed, developed, and launched entirely by me within 7 days.</p>
+        <p>I built this because I know what it feels like to not have a roadmap. First-generation students often figure everything out the hard way. GenOne is my attempt to change that.</p>
+        <div class="badges">
+          <span class="badge">IT Student</span>
+          <span class="badge">Frontend Developer</span>
+          <span class="badge pink">UI Designer</span>
+          <span class="badge pink">Solo Builder</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- MISSION -->
+  <section class="section">
+    <div class="section-label">Why GenOne Exists</div>
+    <h2>The Problem We're Solving</h2>
+    <p>1 in 3 college students in India is first-generation. They're often the brightest in their family — but navigating a system nobody explained to them.</p>
+    <p>No one told them about scholarships. No one showed them how to write a resume. GenOne fills that gap — for free, always.</p>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="mission-icon">🧭</div>
+        <h4>No Jargon</h4>
+        <p>Plain, simple language. No assumptions that you already know things.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon">🏆</div>
+        <h4>Free, Forever</h4>
+        <p>Every resource, every guide, every mentor — always free. No hidden costs.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon">🤝</div>
+        <h4>Real Mentors</h4>
+        <p>Questions answered by college seniors and professionals who've been in your shoes.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon">🌏</div>
+        <h4>Made for India</h4>
+        <p>Scholarships and resources specifically curated for Indian students.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <div class="section-label">Behind the Build</div>
+    <h2>Built in 7 Days — Here's How</h2>
+    <p>From idea to live website, this is how GenOne came together.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-day">Day 1</div>
+        <h4>The Idea</h4>
+        <p>Identified the gap — first-gen students need one simple, free resource hub.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Day 2</div>
+        <h4>Research & Planning</h4>
+        <p>Mapped all sections: scholarships, internships, resume, careers, interview prep, courses.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Day 3 – 4</div>
+        <h4>Design & Build</h4>
+        <p>Designed the UI and coded the homepage from scratch — HTML, CSS, JavaScript.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Day 5</div>
+        <h4>Content & Resources</h4>
+        <p>Researched and verified 100+ free resources, scholarships, and tools for students.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Day 6</div>
+        <h4>Testing & Fixes</h4>
+        <p>Tested on mobile and desktop, fixed bugs, improved accessibility.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Day 7 🚀</div>
+        <h4>Launch</h4>
+        <p>Deployed on Netlify. GenOne went live — free and open to everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Get Your Map? 🗺️</h2>
+    <p>Scholarships, internships, career paths, and more — all in one place.</p>
+    <a href="https://genone.netlify.app/#guides" class="btn-pink">Start Here →</a>
+    <a href="https://genone.netlify.app/#mentor" class="btn-outline">Ask a Mentor</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Built with ❤️ by <a href="#">Anjali Thakur</a>, a Genuine IT student.
+    &nbsp;|&nbsp;
+    <a href="https://genone.netlify.app">GenOne — Because you deserve a map.</a>
+  </footer>
+
+</body>
+</html>
